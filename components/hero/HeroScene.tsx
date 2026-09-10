@@ -13,7 +13,7 @@ function ResponsiveHeroMotor() {
     <IndustrialMotor
       presentation
       accent="#1aa69f"
-      position={[-0.08, viewportWidth < 4.4 ? 0.34 : 0.45, 0]}
+      position={[-0.08, viewportWidth < 4.4 ? -0.34 : 0.45, 0]}
       rotation={[-0.07, 0.42, 0]}
       scale={scale}
     />

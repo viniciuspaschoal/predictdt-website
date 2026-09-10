@@ -6,6 +6,7 @@ import {
   Activity,
   Bell,
   Cpu,
+  Factory,
   Gauge,
   LayoutDashboard,
   Network,
@@ -18,7 +19,6 @@ import {
   TriangleAlert,
   Upload,
   UserRound,
-  Users,
 } from "lucide-react";
 import { MonitoringMotorPreview } from "@/components/sections/MonitoringMotorPreview";
 
@@ -32,10 +32,10 @@ const navItems = [
 ];
 
 const kpis = [
-  { label: "EQUIPAMENTOS", value: "0", detail: "0 ativos", icon: Users, tone: "teal" },
-  { label: "EQUIP. ATIVOS", value: "0", detail: "", icon: Cpu, tone: "green" },
-  { label: "SENSORES ATIVOS", value: "0", detail: "", icon: RadioTower, tone: "blue" },
-  { label: "ALERTAS CRÍTICOS", value: "0", detail: "Sem alertas", icon: TriangleAlert, tone: "amber" },
+  { label: "EQUIPAMENTOS", value: "5", detail: "3 ativos", icon: Factory, tone: "teal" },
+  { label: "EQUIP. ATIVOS", value: "3", detail: "", icon: Cpu, tone: "green" },
+  { label: "SENSORES ATIVOS", value: "10", detail: "", icon: RadioTower, tone: "blue" },
+  { label: "ALERTAS CRÍTICOS", value: "2", detail: "2 alertas", icon: TriangleAlert, tone: "amber" },
 ];
 
 export function MonitoringSection() {
