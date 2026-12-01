@@ -7,6 +7,9 @@ import {
   Activity,
   ArrowRight,
   Bell,
+  Building2,
+  ChartNoAxesCombined,
+  ChevronDown,
   Cpu,
   Gauge,
   LayoutDashboard,
@@ -16,25 +19,29 @@ import {
   PanelLeftClose,
   Play,
   Plus,
-  RadioTower,
   RotateCcw,
-  SlidersHorizontal,
+  Shield,
   Sparkles,
   Sun,
   Thermometer,
   TriangleAlert,
   UserRound,
   Zap,
+  type LucideIcon,
 } from "lucide-react";
 
-const simulationNav = [
-  { label: "Dashboard", icon: LayoutDashboard },
-  { label: "Equipamentos", icon: Cpu },
-  { label: "Sensores", icon: Gauge },
-  { label: "Tópicos MQTT", icon: RadioTower },
-  { label: "Monitoramento", icon: Activity },
-  { label: "Alertas", icon: TriangleAlert },
-  { label: "Simulação", icon: SlidersHorizontal },
+const simulationNav: Array<
+  | { type: "link"; label: string; icon: LucideIcon; expandable?: boolean; active?: boolean; multiline?: boolean }
+  | { type: "divider" }
+> = [
+  { type: "link", label: "Dashboard", icon: LayoutDashboard },
+  { type: "link", label: "Monitoramento", icon: Activity },
+  { type: "link", label: "Alertas", icon: TriangleAlert },
+  { type: "link", label: "Simulação", icon: ChartNoAxesCombined, active: true },
+  { type: "divider" },
+  { type: "link", label: "Cadastros", icon: Building2, expandable: true },
+  { type: "divider" },
+  { type: "link", label: "Gestão Administrativa", icon: Shield, multiline: true },
 ];
 
 const currentReadings = [
@@ -157,11 +164,16 @@ export function SimulationSection() {
               <strong>Predict<span>DT</span></strong>
             </div>
             <nav aria-label="Navegação demonstrativa da plataforma">
-              {simulationNav.map(({ label, icon: Icon }) => (
-                <div className={label === "Simulação" ? "is-active" : ""} key={label}>
-                  <Icon aria-hidden="true" />
-                  <span>{label}</span>
-                </div>
+              {simulationNav.map((item, index) => (
+                item.type === "divider" ? (
+                  <span className="console-nav-divider" key={`divider-${index}`} />
+                ) : (
+                  <div className={`${item.active ? "is-active" : ""}${item.multiline ? " console-nav-item--multiline" : ""}`} key={item.label}>
+                    <item.icon aria-hidden="true" />
+                    <span>{item.multiline ? <>Gestão<br />Administrativa</> : item.label}</span>
+                    {item.expandable && <ChevronDown className="console-nav-chevron" aria-hidden="true" />}
+                  </div>
+                )
               ))}
             </nav>
             <div className="console-collapse"><PanelLeftClose aria-hidden="true" /><span>Recolher</span></div>
@@ -174,7 +186,6 @@ export function SimulationSection() {
                 <span><small>CLIENTE</small><strong>Sua empresa</strong></span>
               </div>
               <div className="console-topbar__actions">
-                <span className="sim-flow__asset"><i /> MTR-04 EM OPERAÇÃO</span>
                 <span className="console-icon-button"><Sun aria-hidden="true" /></span>
                 <span className="console-icon-button"><Bell aria-hidden="true" /></span>
                 <span className="console-topbar__divider" />

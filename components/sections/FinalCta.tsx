@@ -1,8 +1,8 @@
 "use client";
 
-import type { FormEvent } from "react";
+import type { FormEvent, MouseEvent } from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { contactEmail, whatsappUrl } from "@/lib/contact";
+import { contactEmail, whatsappNumber, whatsappUrl } from "@/lib/contact";
 
 export function FinalCta() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -20,6 +20,23 @@ export function FinalCta() {
     );
 
     window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+  };
+
+  const handleWhatsAppClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget.closest("form");
+    if (!form || !form.reportValidity()) return;
+
+    const values = new FormData(form);
+    const name = String(values.get("nome") ?? "").trim();
+    const email = String(values.get("email") ?? "").trim();
+    const company = String(values.get("empresa") ?? "").trim();
+    const message = String(values.get("mensagem") ?? "").trim();
+    const text = encodeURIComponent(
+      `Nome: ${name}\nE-mail: ${email}\nEmpresa: ${company}\n\nMensagem:\n${message}`,
+    );
+
+    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -71,7 +88,7 @@ export function FinalCta() {
               Solicitar demonstração
               <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
             </button>
-            <a href={whatsappUrl} target="_blank" rel="noreferrer">
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={handleWhatsAppClick}>
               <MessageCircle size={17} strokeWidth={1.8} aria-hidden="true" />
               Falar no WhatsApp
             </a>

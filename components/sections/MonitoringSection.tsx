@@ -5,37 +5,55 @@ import Image from "next/image";
 import {
   Activity,
   Bell,
+  Building2,
+  ChartNoAxesCombined,
+  ChevronDown,
   Cpu,
   Factory,
-  Gauge,
+  GripVertical,
   LayoutDashboard,
   Network,
   Orbit,
   PanelLeftClose,
-  Plus,
   RadioTower,
   RefreshCw,
+  Shield,
   Sun,
+  Thermometer,
   TriangleAlert,
+  Trash2,
   Upload,
   UserRound,
+  Zap,
+  type LucideIcon,
 } from "lucide-react";
 import { MonitoringMotorPreview } from "@/components/sections/MonitoringMotorPreview";
 
-const navItems = [
-  { label: "Dashboard", icon: LayoutDashboard },
-  { label: "Equipamentos", icon: Cpu },
-  { label: "Sensores", icon: Gauge },
-  { label: "Tópicos MQTT", icon: RadioTower },
-  { label: "Monitoramento", icon: Activity },
-  { label: "Alertas", icon: TriangleAlert },
+const navItems: Array<
+  | { type: "link"; label: string; icon: LucideIcon; expandable?: boolean; active?: boolean; multiline?: boolean }
+  | { type: "divider" }
+> = [
+  { type: "link", label: "Dashboard", icon: LayoutDashboard },
+  { type: "link", label: "Monitoramento", icon: Activity, active: true },
+  { type: "link", label: "Alertas", icon: TriangleAlert },
+  { type: "link", label: "Simulação", icon: ChartNoAxesCombined },
+  { type: "divider" },
+  { type: "link", label: "Cadastros", icon: Building2, expandable: true },
+  { type: "divider" },
+  { type: "link", label: "Gestão Administrativa", icon: Shield, multiline: true },
 ];
 
 const kpis = [
-  { label: "EQUIPAMENTOS", value: "5", detail: "3 ativos", icon: Factory, tone: "teal" },
-  { label: "EQUIP. ATIVOS", value: "3", detail: "", icon: Cpu, tone: "green" },
-  { label: "SENSORES ATIVOS", value: "10", detail: "", icon: RadioTower, tone: "blue" },
-  { label: "ALERTAS CRÍTICOS", value: "2", detail: "2 alertas", icon: TriangleAlert, tone: "amber" },
+  { label: "EQUIPAMENTOS", value: "2", detail: "2 ativos", icon: Factory, tone: "teal" },
+  { label: "EQUIP. ATIVOS", value: "2", detail: "", icon: Cpu, tone: "green" },
+  { label: "SENSORES ATIVOS", value: "7", detail: "", icon: RadioTower, tone: "blue" },
+  { label: "ALERTAS CRÍTICOS", value: "0", detail: "Sem alertas", icon: TriangleAlert, tone: "amber" },
+];
+
+const readings = [
+  { label: "ROTAÇÃO - BOMBA 01", value: "1.740", unit: "RPM", icon: RadioTower, tone: "teal" },
+  { label: "CORRENTE ELÉTRICA - BOMBA 01", value: "12.8", unit: "A", icon: Zap, tone: "amber" },
+  { label: "TEMPERATURA - BOMBA 01", value: "61.2", unit: "°C", icon: Thermometer, tone: "gold" },
 ];
 
 export function MonitoringSection() {
@@ -74,11 +92,16 @@ export function MonitoringSection() {
             </div>
 
             <nav>
-              {navItems.map(({ label, icon: Icon }, index) => (
-                <div className={index === 0 ? "is-active" : ""} key={label}>
-                  <Icon aria-hidden="true" />
-                  <span>{label}</span>
-                </div>
+              {navItems.map((item, index) => (
+                item.type === "divider" ? (
+                  <span className="console-nav-divider" key={`divider-${index}`} />
+                ) : (
+                  <div className={`${item.active ? "is-active" : ""}${item.multiline ? " console-nav-item--multiline" : ""}`} key={item.label}>
+                    <item.icon aria-hidden="true" />
+                    <span>{item.multiline ? <>Gestão<br />Administrativa</> : item.label}</span>
+                    {item.expandable && <ChevronDown className="console-nav-chevron" aria-hidden="true" />}
+                  </div>
+                )
               ))}
             </nav>
 
@@ -99,10 +122,6 @@ export function MonitoringSection() {
               </div>
 
               <div className="console-topbar__actions">
-                <span className="console-connections">
-                  <Activity aria-hidden="true" />
-                  CONEXÕES
-                </span>
                 <span className="console-icon-button"><Sun aria-hidden="true" /></span>
                 <span className="console-icon-button"><Bell aria-hidden="true" /></span>
                 <span className="console-topbar__divider" />
@@ -117,8 +136,8 @@ export function MonitoringSection() {
             <div className="console-main">
               <div className="console-heading">
                 <span>
-                  <h3>Dashboard</h3>
-                  <p>Visão geral do sistema de monitoramento preditivo</p>
+                  <h3>Monitoramento</h3>
+                  <p>Acompanhe máquinas, equipamentos, sensores e alertas industriais</p>
                 </span>
                 <span className="console-heading__actions">
                   <span className="console-action">
@@ -164,11 +183,20 @@ export function MonitoringSection() {
                 <div className="console-readings">
                   <div className="console-readings__head">
                     <span className="is-online"><i /> CONECTADO</span>
-                    <span>0 msgs <span className="console-reading-add"><Plus aria-hidden="true" /></span></span>
+                    <span>0 msgs</span>
                   </div>
-                  <div className="console-add-reading">
-                    <Plus aria-hidden="true" />
-                    <span>ADICIONAR LEITURA</span>
+                  <div className="console-reading-list">
+                    {readings.map(({ label, value, unit, icon: Icon, tone }) => (
+                      <article className={`console-reading-card console-reading-card--${tone}`} key={label}>
+                        <div className="console-reading-card__title">
+                          <GripVertical className="console-reading-card__grip" aria-hidden="true" />
+                          <Icon aria-hidden="true" />
+                          <span>{label}</span>
+                          <Trash2 className="console-reading-card__delete" aria-hidden="true" />
+                        </div>
+                        <p><strong>{value}</strong><span>{unit}</span></p>
+                      </article>
+                    ))}
                   </div>
                   <div className="console-readings__watermark"><Network aria-hidden="true" /></div>
                 </div>
